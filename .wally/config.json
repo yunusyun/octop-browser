@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "deploy": {
+    "command": "make publish",
+    "guide": "",
+    "verify": "",
+    "rollback": "",
+    "readiness": "pending",
+    "gaps": [
+      "No real deploy verify (effective-version verification) command exists in the candidate files; only the generic 'octop-browser --version' CLI flag is documented, with no post-deploy verification step in Makefile or release.yml.",
+      "No rollback command or mechanism exists in the candidate files; PyPI publication is irreversible and no Makefile target or workflow reverts or unpublishes a release. Target environment (PyPI, 'environment: pypi') and credential method (PYPI_TOKEN env var or interactive prompt; secrets.PYPI_API_TOKEN) are documented, but verify and rollback cannot be filled."
+    ]
+  },
+  "it": {
+    "command": "make test",
+    "guide": "",
+    "success_criteria": "",
+    "readiness": "pending",
+    "gaps": [
+      "No explicit, measurable success_criteria (acceptance criteria) is stated in the candidate files; 'make test' runs pytest with coverage (--cov=octop_browser) but declares no pass threshold or acceptance rule.",
+      "Integration tests are marked 'integration' and auto-skip when Chrome/Chromium is unavailable (Makefile note; pyproject.toml marker), so a green test run does not guarantee real integration coverage. CI quality gates (make lint / make typecheck / make test) are the only observed bar."
+    ]
+  }
+}
