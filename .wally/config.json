@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "deploy": {
+    "command": "make publish",
+    "guide": "",
+    "verify": "",
+    "rollback": "",
+    "readiness": "pending",
+    "gaps": [
+      "No post-publish verification command exists in the candidate files; deploy.verify cannot be filled.",
+      "No rollback command or procedure exists in the candidate files; deploy.rollback cannot be filled.",
+      "No explicit acceptance criteria for the publish step are documented in the candidate files."
+    ]
+  },
+  "it": {
+    "command": "make test",
+    "guide": "",
+    "success_criteria": "The CI job (.github/workflows/ci.yml) runs make lint, make typecheck and make test on Python 3.11 and 3.12; make test runs pytest --cov=octop_browser --cov-report=term-missing. Success is a green CI job / passing pytest suite; integration tests (marker integration) require a real Chrome/Chromium binary and are auto-skipped when unavailable.",
+    "readiness": "ready",
+    "gaps": []
+  }
+}
