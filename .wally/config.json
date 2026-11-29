@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "deploy": {
+    "command": "make publish",
+    "guide": "",
+    "verify": "",
+    "rollback": "",
+    "readiness": "pending",
+    "gaps": [
+      "No rollback command, target or workflow step exists in Makefile or release.yml; PyPI releases are immutable and no revert/downgrade path is defined, so rollback is left empty.",
+      "No post-deploy verification or acceptance command exists (effective-version check or installability confirmation); the make test step in release.yml is only a pre-publish test gate, so verify is left empty.",
+      "PyPI credential acquisition source is not documented; only the PYPI_TOKEN env var and secrets.PYPI_API_TOKEN names are referenced."
+    ]
+  },
+  "it": {
+    "command": "make test",
+    "guide": "",
+    "success_criteria": "make test (pytest --cov=octop_browser --cov-report=term-missing) passes; the CI quality job (make lint, make typecheck, make test) is green on Python 3.11 and 3.12; the Release build job runs make test before publishing.",
+    "readiness": "ready",
+    "gaps": []
+  }
+}
